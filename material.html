@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Backpropagation with numbers</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Backpropagation with numbers</h1><nav><a href="index.html">Course home</a><a href="material-pa.html" lang="pa">ਪੰਜਾਬੀ</a></nav></header>
+<main><p>Backpropagation finds how much each weight contributed to the error, using the chain rule from the output backwards.</p><h2>One neuron</h2><p>Input x = 1, target y = 1, weight w = 0.5, bias 0, sigmoid activation σ, learning rate 0.5.</p><pre>z = 0.5 × 1 = 0.5
+a = σ(0.5) = 0.6225
+L = ½ (0.6225 − 1)² = 0.0713
+
+dL/da = a − y = −0.3775
+da/dz = a (1 − a) = 0.2350
+dz/dw = x = 1
+dL/dw = −0.3775 × 0.2350 × 1 = −0.0887
+
+new w = 0.5 − 0.5 × (−0.0887) = 0.5444</pre><p>The gradient is negative, so the weight goes up and the output moves closer to the target.</p><p class="note">Try it: repeat one more step with w = 0.5444. Does the loss fall?</p></main></body></html>

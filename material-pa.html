@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pa"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ਬੈਕਪ੍ਰੋਪੇਗੇਸ਼ਨ: ਅੰਕਾਂ ਨਾਲ ਉਦਾਹਰਣ</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>ਬੈਕਪ੍ਰੋਪੇਗੇਸ਼ਨ: ਅੰਕਾਂ ਨਾਲ ਉਦਾਹਰਣ</h1><nav><a href="pa.html">ਕੋਰਸ ਦਾ ਮੁੱਖ ਪੰਨਾ</a><a href="material.html" lang="en">English</a></nav></header>
+<main><p>ਬੈਕਪ੍ਰੋਪੇਗੇਸ਼ਨ (backpropagation) ਇਹ ਪਤਾ ਕਰਦੀ ਹੈ ਕਿ ਗਲਤੀ ਵਿੱਚ ਹਰ ਵੇਟ (weight) ਦਾ ਕਿੰਨਾ ਹਿੱਸਾ ਸੀ। ਇਸ ਲਈ ਆਊਟਪੁੱਟ ਤੋਂ ਪਿੱਛੇ ਵੱਲ ਚੇਨ ਰੂਲ (chain rule) ਲਗਾਇਆ ਜਾਂਦਾ ਹੈ।</p><h2>ਇੱਕ ਨਿਊਰੋਨ</h2><p>ਇਨਪੁੱਟ x = 1, ਟੀਚਾ y = 1, ਵੇਟ w = 0.5, ਬਾਇਸ 0, ਸਿਗਮੋਇਡ ਐਕਟੀਵੇਸ਼ਨ σ, ਲਰਨਿੰਗ ਰੇਟ 0.5।</p><pre>z = 0.5 × 1 = 0.5
+a = σ(0.5) = 0.6225
+L = ½ (0.6225 − 1)² = 0.0713
+
+dL/da = a − y = −0.3775
+da/dz = a (1 − a) = 0.2350
+dz/dw = x = 1
+dL/dw = −0.3775 × 0.2350 × 1 = −0.0887
+
+new w = 0.5 − 0.5 × (−0.0887) = 0.5444</pre><p>ਗ੍ਰੇਡੀਐਂਟ (gradient) ਰਿਣਾਤਮਕ ਹੈ, ਇਸ ਲਈ ਵੇਟ ਵਧਦਾ ਹੈ ਅਤੇ ਆਊਟਪੁੱਟ ਟੀਚੇ ਦੇ ਨੇੜੇ ਆਉਂਦੀ ਹੈ।</p><p class="note">ਖੁਦ ਕਰੋ: w = 0.5444 ਨਾਲ ਇੱਕ ਹੋਰ ਕਦਮ ਦੁਹਰਾਓ। ਕੀ ਲਾਸ (loss) ਘਟਦਾ ਹੈ?</p></main></body></html>

@@ -1,0 +1,14 @@
+:root{color-scheme:light;--bg:#f7f9fc;--ink:#17233a;--line:#c9d3e3;--accent:#2a4bb0;--tint:#e6ecfa}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111a2b;--ink:#e6ebf5;--line:#33425e;--accent:#9db4ff;--tint:#1b2842}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.65 "Noto Sans","Noto Sans Gurmukhi",system-ui,sans-serif}
+main,header{max-width:46rem;margin:auto;padding:1rem}
+header{border-bottom:4px solid var(--accent)}
+h1{font-size:2rem;line-height:1.25;margin:.5rem 0}
+h2{font-size:1.3rem;margin-top:2rem}
+a{color:var(--accent)}
+nav a{display:inline-block;margin-right:1rem}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);text-align:left;vertical-align:top;padding:.45rem .5rem}
+pre,.note{background:var(--tint);padding:.8rem 1rem;overflow-x:auto}
