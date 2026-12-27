@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deep learning quiz challenge</title><link rel="stylesheet" href="style.css">
+<style>button{font:inherit;padding:.5rem .9rem;margin:.25rem .25rem .25rem 0;border:1px solid var(--accent);background:var(--tint);color:var(--ink);border-radius:4px;cursor:pointer}input[type=range]{width:100%}canvas{width:100%;height:auto;border:1px solid var(--line)}</style></head>
+<body><header><h1>Deep learning quiz challenge</h1><nav><a href="index.html">Course home</a></nav></header><main>
+<p>10 points for each correct answer, plus 5 extra when you are on a streak.</p><div id="q" aria-live="polite"></div>
+<script>
+// Each row: CO, question, correct answer, wrong, wrong
+const Q=[
+[1,'What does an activation function add to a network?','Non-linearity','More training data','A larger batch'],
+[1,'Backpropagation computes gradients using which rule?','Chain rule','Bayes rule','Cramer rule'],
+[2,'Dropout is mainly used to reduce what?','Overfitting','Input size','Label noise'],
+[2,'Training loss keeps growing. What should you try first?','Lower the learning rate','Raise the learning rate','Remove the validation set'],
+[3,'How many parameters has one 3×3 filter on a 3-channel input, with bias?','28','10','27'],
+[3,'What do ResNet skip connections mainly help with?','Training very deep networks','Removing the need for data','Avoiding all computation'],
+[4,'Which part of an LSTM decides what to discard from memory?','Forget gate','Output gate','Pooling layer'],
+[4,'Self-attention lets each token do what?','Weigh other tokens in the sequence','Skip the embedding step','Ignore word position permanently'],
+[5,'99% of samples are healthy. Why is accuracy alone misleading?','Always saying healthy scores 99%','Accuracy cannot be computed','It only works for text'],
+[5,'A model works worse for one user group. What should you do first?','Measure errors separately for each group','Report only the average','Add more layers'],
+[6,'What is the first step in designing a solution for farmers?','Understand their need and conditions','Pick the largest model','Write the final report'],
+[6,'Little labelled data and a small budget. A sensible approach?','Transfer learning from a pretrained model','Train a huge network from scratch','Skip testing']];
+let i=0,score=0,streak=0;const q=document.getElementById('q');
+function el(t,s){const e=document.createElement(t);e.textContent=s;q.append(e);return e}
+function show(){
+ q.textContent='';
+ if(i==Q.length){el('h2','Final score: '+score);el('button','Play again').onclick=()=>{i=score=streak=0;show()};return}
+ const [co,text,right,...wrong]=Q[i];
+ el('p','Question '+(i+1)+' of '+Q.length+' (CO'+co+'). Score '+score+', streak '+streak);el('h2',text);
+ [right,...wrong].sort(()=>Math.random()-.5).forEach(o=>el('button',o).onclick=()=>{
+  const ok=o==right;if(ok){score+=10+(streak?5:0);streak++}else streak=0;
+  q.querySelectorAll('button').forEach(b=>b.disabled=true);
+  el('p',ok?'Correct.':'Not quite. Answer: '+right).className='note';
+  el('button','Next question').onclick=()=>{i++;show()};
+ });
+}
+show();
+</script></main></body></html>

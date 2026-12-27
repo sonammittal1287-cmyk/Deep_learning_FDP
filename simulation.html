@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gradient descent explorer</title><link rel="stylesheet" href="style.css">
+<style>button{font:inherit;padding:.5rem .9rem;margin:.25rem .25rem .25rem 0;border:1px solid var(--accent);background:var(--tint);color:var(--ink);border-radius:4px;cursor:pointer}input[type=range]{width:100%}canvas{width:100%;height:auto;border:1px solid var(--line)}</style></head>
+<body><header><h1>Gradient descent explorer</h1><nav><a href="index.html">Course home</a></nav></header><main>
+<p>The loss is (w − 3)², lowest at w = 3. Predict what will happen, then choose a learning rate and take steps.</p>
+<label for="lr">Learning rate: <b id="v">0.10</b></label><input id="lr" type="range" min="0.05" max="1.15" step="0.05" value="0.1">
+<button id="one">Take 1 step</button><button id="ten">Take 10 steps</button><button id="reset">Start again</button>
+<canvas id="c" width="600" height="320" aria-label="Loss curve with the path of the weight"></canvas>
+<p class="note" id="out" aria-live="polite"></p>
+<script>
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d');let path=[0];
+const X=w=>(w+3)/12*600,Y=L=>300-Math.min(L,36)/36*280,f=w=>(w-3)**2;
+function draw(){
+ const col=getComputedStyle(document.body).color;g.clearRect(0,0,600,320);
+ g.strokeStyle=col;g.lineWidth=2;g.beginPath();for(let w=-3;w<=9;w+=.1)g.lineTo(X(w),Y(f(w)));g.stroke();
+ g.strokeStyle='#d0542c';g.fillStyle='#d0542c';g.beginPath();path.forEach(w=>g.lineTo(X(w),Y(f(w))));g.stroke();
+ path.forEach((w,i)=>{g.beginPath();g.arc(X(w),Y(f(w)),i==path.length-1?7:3,0,7);g.fill()});
+ const lr=+$('lr').value,w=path[path.length-1];
+ const b=lr<.499?'moves steadily towards 3':lr<.501?'reaches 3 in one step':lr<.999?'jumps across 3 but gets closer':lr<1.001?'bounces between two points and never settles':'moves further away: training diverges';
+ $('v').textContent=lr.toFixed(2);
+ $('out').textContent='Steps: '+(path.length-1)+'. w = '+w.toFixed(3)+', loss = '+f(w).toFixed(3)+'.'+(path.length>1?' At this rate the weight '+b+'.':'');
+}
+function step(n){while(n--){const w=path[path.length-1];if(Math.abs(w)>1000)break;path.push(w-(+$('lr').value)*2*(w-3))}draw()}
+$('one').onclick=()=>step(1);$('ten').onclick=()=>step(10);
+$('reset').onclick=()=>{path=[0];draw()};$('lr').oninput=()=>{path=[0];draw()};draw();
+</script></main></body></html>
